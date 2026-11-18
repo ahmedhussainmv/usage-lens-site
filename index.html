@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage Lens: private usage insights for Codex and Claude Code</title>
+<meta name="description" content="A free, open-source macOS app that shows your Codex and Claude Code usage on your own Mac. Work and Personal reports, no account, no tracking.">
+<link rel="icon" href="img/favicon.png">
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#6e6e73; --line:rgba(0,0,0,.08);
+  --accent:#0a6cff; --accent-text:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#111113; --card:#1c1c1e; --text:#f5f5f7; --muted:#9a9aa1; --line:rgba(255,255,255,.09); --accent:#3d8bff; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text)}
+nav .brand img{width:28px;height:28px;border-radius:7px}
+nav .links{display:flex;gap:20px;font-size:14px}
+nav .links a{color:var(--muted)} nav .links a:hover{color:var(--text);text-decoration:none}
+.hero{text-align:center;padding:48px 0 24px}
+.hero img.icon{width:112px;height:112px;border-radius:26px;box-shadow:var(--shadow)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-.02em;margin:24px 0 14px}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:660px;margin:0 auto 28px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.small{font-size:13px;color:var(--muted);margin-top:14px}
+.shot{margin:44px auto 0;max-width:980px}
+.shot img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+section{padding:64px 0 8px}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.01em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.gallery figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:600;font-size:14px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;margin:12px 0 0}
+.release{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.release h3{margin:0 0 8px} .release ul{margin:0;padding-left:20px;color:var(--muted)}
+footer{padding:56px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--muted);text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top"><img src="img/icon.png" alt="">Usage Lens</a>
+    <div class="links">
+      <a href="#features">Features</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#whats-new">What's new</a>
+      <a href="https://github.com/ahmedhussainmv/usage-lens-mac">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <img class="icon" src="img/icon.png" alt="Usage Lens app icon">
+    <h1>See your AI coding usage.<br>Keep it on your Mac.</h1>
+    <p class="lead">Usage Lens is a free, open-source macOS app that turns your Codex and Claude Code history into clear reports: tokens, sessions, models, projects and cost estimates, split into Work and Personal.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/ahmedhussainmv/usage-lens-mac/releases/latest/download/Usage-Lens-macOS-arm64.zip">Download for Apple Silicon</a>
+      <a class="btn" href="https://github.com/ahmedhussainmv/usage-lens-mac/releases/latest/download/Usage-Lens-macOS-x86_64.zip">Download for Intel</a>
+    </div>
+    <p class="small">Version 0.2.0 · macOS 12 or later · MIT license · <a href="https://github.com/ahmedhussainmv/usage-lens-mac/releases">All releases</a></p>
+    <div class="shot">
+      <picture>
+        <source srcset="img/overview-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/overview-light.png" alt="Usage Lens overview showing total tokens, a Work versus Personal split and a token breakdown" width="1600" height="1393">
+      </picture>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>What you get</h2>
+    <p class="sub">A first, honest look at how you use coding assistants, without sending anything anywhere.</p>
+    <div class="grid">
+      <div class="card"><h3>Work and Personal</h3><p>Pick a default when you start, then move any project to Personal. Filter every view, compare the two side by side and export a CSV report for either.</p></div>
+      <div class="card"><h3>Overview and Insights</h3><p>Total tokens, sessions, a 14-day trend, token mix and your most-used models at a glance.</p></div>
+      <div class="card"><h3>Models and Projects</h3><p>See which models, effort levels and projects use the most, with the share of each.</p></div>
+      <div class="card"><h3>Cost estimates</h3><p>Enter the rates you care about and get an API-equivalent estimate. It is a comparison, not a bill.</p></div>
+      <div class="card"><h3>Light and dark</h3><p>Follows macOS automatically, or force light or dark from the sidebar.</p></div>
+      <div class="card"><h3>Native and light</h3><p>A small Rust and AppKit app. It scans in the background at low priority and does not run after you close it.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>Screenshots</h2>
+    <p class="sub">All screenshots use generated demo data, not real usage.</p>
+    <div class="gallery">
+      <figure><picture><source srcset="img/insights-dark.png" media="(prefers-color-scheme: dark)"><img loading="lazy" src="img/insights-light.png" alt="Insights: daily token chart, token mix donut and top models"></picture><figcaption>Insights: daily trend, token mix and top models</figcaption></figure>
+      <figure><picture><source srcset="img/projects-dark.png" media="(prefers-color-scheme: dark)"><img loading="lazy" src="img/projects-light.png" alt="Projects table with a Work or Personal toggle for each project"></picture><figcaption>Projects: move each one to Work or Personal</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="sub">Download, unzip and drag Usage Lens to Applications.</p>
+    <ol class="steps">
+      <li><strong>Download</strong> the zip for your Mac above. Not sure? Apple menu → About This Mac: "Apple M…" means Apple Silicon.</li>
+      <li><strong>Check it (optional).</strong> Compare the file's SHA-256 with <code>SHA256SUMS.txt</code> on the release page.
+        <pre>shasum -a 256 Usage-Lens-macOS-arm64.zip</pre></li>
+      <li><strong>Open it the first time.</strong> The app is signed ad hoc and not notarized, so macOS asks you to confirm. Go to System Settings → Privacy &amp; Security, scroll down and choose <strong>Open Anyway</strong>. On older macOS, right-click the app and choose Open.</li>
+      <li><strong>Choose Work or Personal</strong> as your default, let the first scan finish, then review your projects.</li>
+    </ol>
+    <p class="small">Prefer to build it yourself? The <a href="https://github.com/ahmedhussainmv/usage-lens-mac#build-from-source">README</a> has the three commands.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Private by design</h2>
+    <p class="sub">Your history can contain sensitive conversations, so the app is built to keep them where they are.</p>
+    <div class="grid">
+      <div class="card"><h3>Local only</h3><p>Reads the history files Codex and Claude Code already keep on your Mac and stores counters, not prompts or responses.</p></div>
+      <div class="card"><h3>No tracking</h3><p>No account, analytics or crash reporting. This page has no trackers and loads nothing from third parties.</p></div>
+      <div class="card"><h3>You decide about the network</h3><p>The only request is an update check you start, or opt in to. It sends just the app version. Feedback opens a pre-filled GitHub issue in your browser.</p></div>
+    </div>
+    <p class="small">Read the full <a href="https://github.com/ahmedhussainmv/usage-lens-mac/blob/main/PRIVACY.md">privacy notes</a> and the source.</p>
+  </section>
+
+  <section id="whats-new">
+    <h2>What's new</h2>
+    <div class="release">
+      <h3>0.2.0</h3>
+      <ul>
+        <li>New interface with sidebar navigation, cards and a smoother chart.</li>
+        <li>Work and Personal categories with filters, a side-by-side split and CSV export.</li>
+        <li>Light, dark or automatic appearance.</li>
+        <li>About &amp; updates page: update check, optional automatic check, feedback link.</li>
+        <li>Demo mode with generated data.</li>
+      </ul>
+    </div>
+    <p class="small">Full history in the <a href="https://github.com/ahmedhussainmv/usage-lens-mac/blob/main/CHANGELOG.md">changelog</a>. Updates are announced here and in the app's <em>Check for updates</em>.</p>
+  </section>
+
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <p class="sub">Found a bug or have an idea? Use <em>Send feedback</em> inside the app, or <a href="https://github.com/ahmedhussainmv/usage-lens-mac/issues/new/choose">open an issue</a>. Please leave prompts, code and private project names out.</p>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/ahmedhussainmv/usage-lens-mac">Source</a> · <a href="https://github.com/ahmedhussainmv/usage-lens-mac/releases">Releases</a> · <a href="https://github.com/ahmedhussainmv/usage-lens-mac/issues">Issues</a> · MIT license</p>
+    <p>Usage Lens is an independent project and is not affiliated with or endorsed by OpenAI or Anthropic. Codex and Claude are trademarks of their respective owners.</p>
+  </footer>
+</div>
+</body>
+</html>
