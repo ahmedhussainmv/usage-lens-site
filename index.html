@@ -72,8 +72,8 @@ footer a{color:var(--muted);text-decoration:underline}
     <h1>See your AI coding usage.<br>Keep it on your Mac.</h1>
     <p class="lead">Usage Lens is a free, open-source macOS app that turns your Codex and Claude Code history into clear reports: tokens, sessions, models, projects and cost estimates, split into Work and Personal.</p>
     <div class="buttons">
-      <a class="btn primary" href="https://github.com/ahmedhussainmv/usage-lens-mac/releases/latest/download/Usage-Lens-macOS-arm64.zip">Download for Apple Silicon</a>
-      <a class="btn" href="https://github.com/ahmedhussainmv/usage-lens-mac/releases/latest/download/Usage-Lens-macOS-x86_64.zip">Download for Intel</a>
+      <a class="btn primary" href="https://github.com/ahmedhussainmv/usage-lens-mac/releases/latest/download/Usage-Lens-macOS-arm64.dmg">Download for Apple Silicon</a>
+      <a class="btn" href="https://github.com/ahmedhussainmv/usage-lens-mac/releases/latest/download/Usage-Lens-macOS-x86_64.dmg">Download for Intel</a>
     </div>
     <p class="small">Version 0.2.0 · macOS 12 or later · MIT license · <a href="https://github.com/ahmedhussainmv/usage-lens-mac/releases">All releases</a></p>
     <div class="shot">
@@ -108,12 +108,13 @@ footer a{color:var(--muted);text-decoration:underline}
 
   <section id="install">
     <h2>Install</h2>
-    <p class="sub">Download, unzip and drag Usage Lens to Applications.</p>
+    <p class="sub">Open the disk image and drag Usage Lens to Applications.</p>
     <ol class="steps">
-      <li><strong>Download</strong> the zip for your Mac above. Not sure? Apple menu → About This Mac: "Apple M…" means Apple Silicon.</li>
-      <li><strong>Check it (optional).</strong> Compare the file's SHA-256 with <code>SHA256SUMS.txt</code> on the release page.
-        <pre>shasum -a 256 Usage-Lens-macOS-arm64.zip</pre></li>
-      <li><strong>Open it the first time.</strong> The app is signed ad hoc and not notarized, so macOS asks you to confirm. Go to System Settings → Privacy &amp; Security, scroll down and choose <strong>Open Anyway</strong>. On older macOS, right-click the app and choose Open.</li>
+      <li><strong>Download</strong> the disk image for your Mac above. Not sure? Apple menu → About This Mac: "Apple M…" means Apple Silicon.</li>
+      <li><strong>Check it (optional).</strong> Compare the file's SHA-256 with <code>SHA256SUMS-DMG.txt</code> on the release page.
+        <pre>shasum -a 256 Usage-Lens-macOS-arm64.dmg</pre></li>
+      <li><strong>Install.</strong> Open the DMG, then drag Usage Lens to the Applications folder shown in the window.</li>
+      <li><strong>Open it the first time.</strong> The app and disk image are signed by AFIRINGE and notarized by Apple. macOS may ask you to confirm that you want to open a downloaded app.</li>
       <li><strong>Choose Work or Personal</strong> as your default, let the first scan finish, then review your projects.</li>
     </ol>
     <p class="small">Prefer to build it yourself? The <a href="https://github.com/ahmedhussainmv/usage-lens-mac#build-from-source">README</a> has the three commands.</p>
