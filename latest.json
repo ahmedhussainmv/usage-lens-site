@@ -1,5 +1,5 @@
 {
-  "version": "0.3.1",
-  "url": "https://github.com/ahmedhussainmv/usage-lens-mac/releases/tag/v0.3.1",
-  "notes": "Bundled model rates and an optional update from public provider pricing."
+  "version": "0.4.4",
+  "url": "https://github.com/ahmedhussainmv/usage-lens-mac/releases/tag/v0.4.4",
+  "notes": "Native macOS interface, local folder rules, and faster reports."
 }
