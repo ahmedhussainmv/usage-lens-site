@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
-  "url": "https://github.com/ahmedhussainmv/usage-lens-mac/releases/tag/v0.3.0",
-  "notes": "A refreshed native overview and macOS desktop widgets for local Codex and Claude Code usage."
+  "version": "0.3.1",
+  "url": "https://github.com/ahmedhussainmv/usage-lens-mac/releases/tag/v0.3.1",
+  "notes": "Bundled model rates and an optional update from public provider pricing."
 }
